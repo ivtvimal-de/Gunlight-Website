@@ -59,7 +59,7 @@ function buildUrl(path, params) {
 }
 
 async function request(path, { method = "GET", body, params, headers = {}, _retriedCsrf = false } = {}) {
-  if (isDemoModeEnabled() && path.startsWith("/api/")) {
+  if (isDemoModeEnabled() && path.startsWith("/api/") && path !== "/api/enquiries") {
     return handleDemoRequest(path, { method, body, params });
   }
 
@@ -301,6 +301,62 @@ export const api = {
   getPublicBrands: () => request("/api/brands"),
   getPublicVideos: (params) => request("/api/videos", { params }),
   getPublicVideoById: (id) => request(`/api/videos/${encodeURIComponent(id)}`),
+  submitEnquiry: async (payload) => {
+    const web3FormsKey = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "").trim();
+    let backendResult = null;
+    let backendError = null;
+
+    try {
+      backendResult = await request("/api/enquiries", {
+        method: "POST",
+        body: payload,
+      });
+      if (backendResult?.emailDelivered) {
+        return backendResult;
+      }
+    } catch (err) {
+      backendError = err;
+      if (!err?.isBackendUnavailable && err?.status && err.status < 500) {
+        throw err;
+      }
+    }
+
+    if (web3FormsKey && !payload?.website) {
+      const w3Res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: web3FormsKey,
+          subject: `New GunLite Enquiry (${payload.type || "General Enquiry"}) from ${payload.name}`,
+          from_name: payload.name,
+          name: payload.name,
+          email: payload.email || "noreply@gunlite.in",
+          ...(payload.email ? { replyto: payload.email } : {}),
+          phone: payload.phone,
+          enquiry_type: payload.type || "General Enquiry",
+          message: payload.message,
+        }),
+      });
+      const w3Data = await w3Res.json().catch(() => ({}));
+      if (w3Res.ok && w3Data?.success) {
+        return {
+          ...(backendResult || {}),
+          success: true,
+          emailDelivered: true,
+          deliveryStatus: "sent",
+          deliveryProvider: "web3forms",
+        };
+      }
+    }
+
+    if (backendResult) {
+      return backendResult;
+    }
+    throw backendError || new Error("Unable to send enquiry right now.");
+  },
 
   // Admin auth & CSRF
   getCsrfToken: () => fetchCsrfToken(),

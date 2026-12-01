@@ -27,6 +27,7 @@ import brandRoutes from "./routes/brandRoutes.js";
 import adminBrandRoutes from "./routes/adminBrandRoutes.js";
 import videoRoutes from "./routes/videoRoutes.js";
 import adminVideoRoutes from "./routes/adminVideoRoutes.js";
+import enquiryRoutes from "./routes/enquiryRoutes.js";
 
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
@@ -135,6 +136,7 @@ app.use("/api/products", productRoutes);
 app.use("/api/categories", categoryRoutes);
 app.use("/api/brands", brandRoutes);
 app.use("/api/videos", videoRoutes);
+app.use("/api/enquiries", enquiryRoutes);
 app.use("/api/admin/products", adminProductRoutes);
 app.use("/api/admin/categories", adminCategoryRoutes);
 app.use("/api/admin/brands", adminBrandRoutes);

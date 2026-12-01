@@ -384,9 +384,16 @@ const hi = {
     gstinLabel: "GSTIN:",
     whatsappEnquiryBtn: "WhatsApp पूछताछ",
     formHeading: "हमें पूछताछ भेजें",
-    formSubheading: "त्वरित उत्तर के लिए सीधा WhatsApp रूटिंग।",
-    submittedTitle: "WhatsApp द्वारा भेजा गया!",
-    submittedDesc: "हम जल्द ही WhatsApp पर आपकी पूछताछ का उत्तर देंगे।",
+    formSubheading: "त्वरित उत्तर के लिए सीधे {{email}} पर ईमेल डिलीवरी।",
+    submittedTitle: "पूछताछ ईमेल पर भेजी गई!",
+    submittedDesc: "आपकी पूछताछ {{email}} पर भेज दी गई है। हमारी टीम जल्द ही उत्तर देगी।",
+    savedTitle: "पूछताछ सहेजी गई — ईमेल ऐप से भेजें",
+    savedDesc:
+      "आपकी पूछताछ सहेजी गई है। इसे सीधे {{email}} पर भेजने के लिए नीचे क्लिक करें, या WhatsApp पर संदेश भेजें।",
+    sendViaEmailAppBtn: "ईमेल ऐप से भेजें ({{email}})",
+    alsoWhatsappBtn: "WhatsApp पर भी भेजें →",
+    sendFailedFallback:
+      "ईमेल सेवा से स्वतः संदेश नहीं जा सका। अपनी पूछताछ {{email}} या WhatsApp पर भेजने के लिए नीचे दिए विकल्प चुनें।",
     sendAnother: "एक और पूछताछ भेजें",
     placeholders: {
       name: "आपका नाम *",
@@ -408,7 +415,8 @@ const hi = {
       messageRequired: "संदेश आवश्यक है।",
       emailInvalid: "एक मान्य ईमेल पता दर्ज करें।",
     },
-    submitBtn: "WhatsApp द्वारा भेजें →",
+    submitBtn: "पूछताछ भेजें →",
+    submittingBtn: "पूछताछ भेजी जा रही है...",
   },
   policies: {
     nav: {

@@ -384,9 +384,16 @@ const en = {
     gstinLabel: "GSTIN:",
     whatsappEnquiryBtn: "WhatsApp Enquiry",
     formHeading: "Send Us an Enquiry",
-    formSubheading: "Direct WhatsApp routing for quick replies.",
-    submittedTitle: "Sent via WhatsApp!",
-    submittedDesc: "We'll reply to your query on WhatsApp shortly.",
+    formSubheading: "Direct email delivery to {{email}} for quick replies.",
+    submittedTitle: "Enquiry Sent to Email!",
+    submittedDesc: "Your enquiry has been sent to {{email}}. Our team will reply shortly.",
+    savedTitle: "Enquiry Saved — Send via Email App",
+    savedDesc:
+      "Your enquiry was saved. Click below to send it directly to {{email}} from your email app, or connect on WhatsApp.",
+    sendViaEmailAppBtn: "Send via Email App ({{email}})",
+    alsoWhatsappBtn: "Also Send via WhatsApp →",
+    sendFailedFallback:
+      "Could not send email automatically right now. Please use the direct option below to send your enquiry to {{email}} or WhatsApp.",
     sendAnother: "Send another enquiry",
     placeholders: {
       name: "Your Name *",
@@ -408,7 +415,8 @@ const en = {
       messageRequired: "Message is required.",
       emailInvalid: "Enter a valid email address.",
     },
-    submitBtn: "Send via WhatsApp →",
+    submitBtn: "Send Enquiry →",
+    submittingBtn: "Sending Enquiry...",
   },
   policies: {
     nav: {
